@@ -5,9 +5,9 @@
 | Problem ID | P3 |
 | Problem Title | Resource-Efficient Text-to-Image Generation for Mobile Devices |
 | Team Name | LiteGen AI |
-| Team Members | [Name 1 – ID], [Name 2 – ID], [Name 3 – ID], [Name 4 – ID] |
-| GitHub Repository | [URL] – commit [hash] |
-| Live Demo / Deployment | [Gradio share link] / [video link] |
+| Team Members | Shamant Nagraj – 1RUA24CSE0420<br>Srujan R Bhat – 1RUA24CSE0477<br>Tamidela Leha Reddy – 1RUA24CSE0491<br>Smrithi S – 1RUA24CSE0464 |
+| GitHub Repository | https://github.com/Smrithifs/litegen-ai – commit `62345169c25b4197a6f037a60bcbe80a5843666e` |
+| Live Demo / Deployment | Demo: run `app.py` in Colab to get a temporary Gradio link (Section 5)<br>Video: https://drive.google.com/drive/folders/1sySKi1pd5c6VK_PP7bqPZ3us2d1rIWeu?usp=sharing |
 
 ## 1. Problem Understanding & Solution Strategy
 **Core Technical Challenge:** Standard Stable Diffusion needs about 4.9 GB of GPU memory and 15 s per image (FP32, 30 steps), which is too heavy for mobile devices. Cutting precision, steps and resolution saves cost but can reduce prompt alignment, especially for prompts with many objects, colours and spatial relations. Target: generation under 1 s and peak memory under 2.5 GB, with as little CLIP loss as possible.
@@ -61,12 +61,12 @@ See repository: per-prompt images for each configuration, `cv_before_after.png` 
 ## 4. Failure Modes & Limitations
 **Observed Failure Case:** Count and spatial errors on prompts 1, 7 and 12 (e.g. "two green pears", "bottle behind the plate", "cup on its right"); prompts 1, 7 and 12 had the lowest SD-Turbo CLIP (≈0.27–0.30). CLAHE also lowered CLIP on prompt 1 (0.294 → 0.271), so the guard rejected it.
 
-**Root Cause & Mitigation:** CLIP text conditioning pools the prompt weakly and does not bind attributes to objects or encode spatial relations; fewer steps leave less time to refine layout. CLIP as a metric also misses these errors. Mitigation: layout or attention guidance (e.g. Attend-and-Excite, regional prompting), a stronger metric such as VQA-based scoring, and INT8 quantization or a smaller UNet for real phone deployment. All numbers were measured on a T4, not on a phone; even LOW needs ~2.4 GB.
+**Root Cause & Mitigation:** CLIP text conditioning pools the prompt weakly and does not bind attributes to objects or encode spatial relations; fewer steps leave less time to refine layout. CLIP as a metric also misses these errors. Mitigation: layout or attention guidance (e.g. Attend-and-Excite, regional prompting), and a stronger metric such as VQA-based scoring. On-device: an 8-bit version of the LOW-profile model (DreamShaper 8 + LCM-LoRA, 4 steps) runs offline on an iPhone 15 through the Draw Things app, but we have no recorded phone latency or memory. All numbers in this report were measured on a T4, where LOW (FP16) needs ~2.4 GB. Porting the controller and CV pipeline to the phone, and trying a smaller UNet, remain future work.
 
 ## 5. Deployment & Quickstart Guide
 ```
-git clone [repo-url]
-cd [repo-folder]
+git clone https://github.com/Smrithifs/litegen-ai.git
+cd litegen-ai
 pip install -r requirements.txt
 # In Google Colab (T4 GPU): run restore_cell.py, then app.py -> public Gradio link
 ```
