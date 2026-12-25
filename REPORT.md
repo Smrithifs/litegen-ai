@@ -4,7 +4,7 @@
 |---|---|
 | Problem ID | P3 |
 | Problem Title | Resource-Efficient Text-to-Image Generation for Mobile Devices |
-| Team Name | LiteGen AI |
+| Team Name | Super Mario |
 | Team Members | Shamant Nagraj – 1RUA24CSE0420<br>Srujan R Bhat – 1RUA24CSE0477<br>Tamidela Leha Reddy – 1RUA24CSE0491<br>Smrithi S – 1RUA24CSE0464 |
 | GitHub Repository | https://github.com/Smrithifs/litegen-ai – commit `62345169c25b4197a6f037a60bcbe80a5843666e` |
 | Live Demo / Deployment | Demo: run `app.py` in Colab to get a temporary Gradio link (Section 5)<br>Video: https://drive.google.com/drive/folders/1sySKi1pd5c6VK_PP7bqPZ3us2d1rIWeu?usp=sharing |

@@ -31,8 +31,8 @@ LiteGen AI is an adaptive text-to-image generation framework designed to reduce 
 | Problem Title | Resource-Efficient Text-to-Image Generation for Mobile Devices |
 | Team Name | Super Mario |
 | Team Members | Shamant Nagraj – 1RUA24CSE0420<br>Srujan R Bhat – 1RUA24CSE0477<br>Tamidela Leha Reddy – 1RUA24CSE0491<br>Smrithi S – 1RUA24CSE0464 |
-| GitHub Repository | https://github.com/Smrithifs/litegen-ai – commit `a9a646ba1ae3d65bf869771a6f706fa84b7beb87` |
-| Live Demo / Deployment | Demo: https://0c96e6b889b62a2586.gradio.live<br>Video: https://drive.google.com/drive/folders/1sySKi1pd5c6VK_PP7bqPZ3us2d1rIWeu?usp=sharing |
+| GitHub Repository | https://github.com/Smrithifs/litegen-ai – commit `62345169c25b4197a6f037a60bcbe80a5843666e` |
+| Live Demo / Deployment | Demo: run `app.py` in Colab to get a temporary Gradio link (Section 5.2)<br>Video: https://drive.google.com/drive/folders/1sySKi1pd5c6VK_PP7bqPZ3us2d1rIWeu?usp=sharing |
 
 ---
 
