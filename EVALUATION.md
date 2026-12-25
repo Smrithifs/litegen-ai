@@ -80,6 +80,7 @@ All metrics below were measured on an **NVIDIA Tesla T4 GPU** (Google Colab) on 
 | Data | 800 COCO 2014 val images with colour–object captions |
 | Training | LoRA rank 8, 1,000 steps, lr 1e-4, FP16, 34 min on T4 |
 | Smoothed loss (noise-prediction MSE) | 0.157 (step 250) → 0.152 (step 500) → 0.134 (step 1,000) |
+| Effect on colour accuracy | Not yet evaluated; no improvement is claimed |
 
 ## 5. Semantic Consistency – Manual Rubric (seed 12345)
 
@@ -128,4 +129,4 @@ In Colab, prefix the commands with `!` (e.g. `!python reproduce_metrics.py`) and
 - SD 1.5 study, CLAHE tuning, artifact inpainting: `M1_SD15.ipynb`
 - Controller, CV pipeline, best-of-4: `M4_DreamShaper_Adaptive_CV.ipynb`
 - Diversity figures and visual comparison: `extra_eval_cell.py`
-- LoRA training and before/after evaluation: `lora/train_lora_cells.py`
+- LoRA training and before/after evaluation code (results not yet available): `lora/train_lora_cells.py`

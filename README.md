@@ -137,7 +137,7 @@ Pretrained components used:
 | Hardware / time | NVIDIA T4, 34 min (≈ 2.0 s/step) |
 | Output | `pytorch_lora_weights.safetensors` |
 
-**Training loss:** the smoothed noise-prediction MSE (50-step moving average) went from **0.157** at step 250 to **0.152** at step 500 and **0.134** at step 1,000. The per-step loss is noisy because each step samples a random noise level; the curve stays near its starting level, as expected when fine-tuning an already-trained diffusion model with a small LoRA. Its effect is therefore measured on the benchmark prompts (Section 3.4).
+**Training loss:** the smoothed noise-prediction MSE (50-step moving average) went from **0.157** at step 250 to **0.152** at step 500 and **0.134** at step 1,000. The per-step loss is noisy because each step samples a random noise level; the curve stays near its starting level, as expected when fine-tuning an already-trained diffusion model with a small LoRA. The loss therefore does not show whether colour binding improved, and we have no before/after results yet (Section 3.4).
 
 **Evaluation data:** a fixed set of 12 complex prompts with multiple objects, attributes and spatial relations (seed 12345, plus 4 seeds for diversity), used for benchmarking only and kept separate from the training data.
 
@@ -283,15 +283,9 @@ LiteGen's pipeline does not estimate Retinex illumination maps, reflectance maps
 
 ### 3.4 LoRA Fine-Tune and On-Device Results
 
-**Figure 5 – Training loss** (`results/lora_loss.png`): raw and smoothed noise-prediction MSE over 1,000 steps.
+**Figure 5 – Training loss** (`lora/lora_loss.png`): raw and smoothed noise-prediction MSE over 1,000 steps.
 
-**Before vs after the LoRA (12 prompts × 4 seeds, FP16, 15 steps, T4)**
-
-| Metric | Base DreamShaper 8 | + LoRA (ours) |
-|---|---|---|
-| Mean CLIP similarity | [fill from CELL 5] | [fill from CELL 5] |
-| Median latency | [fill] | [fill] |
-| Colour binding correct on P1 / P11 | [check images] | [check images] |
+**Effect of the LoRA: not yet evaluated.** We have no before/after results to report, so we do not claim that the LoRA improves colour accuracy, CLIP similarity or latency. None of the benchmark results in this README use it. CELL 5 of `lora/train_lora_cells.py` contains the comparison to run: base vs LoRA on the 12 benchmark prompts × 4 seeds (FP16, 15 steps).
 
 **On-device inference: Apple iPhone 15**
 
@@ -304,10 +298,10 @@ The LOW-profile model runs fully on the iPhone 15, offline (verified in airplane
 | Acceleration | LCM-LoRA SD 1.5 (f16), LCM sampler, 4 steps, CFG 1.0–1.5 |
 | Resolution / seed | 512 × 512, seed 12345 |
 | Network | None (airplane mode) |
-| Generation time per image | [fill: e.g. X.X s, median of runs 2–5] |
-| On-device model size | [fill from Draw Things] |
 
-**How it works on the phone:** the 8-bit model files are downloaded to the phone once. After that, every stage (CLIP tokenizer and text encoder → 64 × 64 × 4 latent noise → 4 LCM denoising steps of the UNet with cross-attention to the prompt → VAE decoder → 512 × 512 image) runs locally on the A16 GPU using the phone's unified memory, with no server calls. 8-bit quantization (about 1 GB of weights instead of 2 GB in FP16), 4-step distillation and low guidance are what make it fit.
+We have no recorded generation time or model size from the phone, so none are reported here. All latency and memory figures in this README were measured on a T4 GPU.
+
+**How it works on the phone:** the 8-bit model files are downloaded to the phone once. After that, every stage (CLIP tokenizer and text encoder → 64 × 64 × 4 latent noise → 4 LCM denoising steps of the UNet with cross-attention to the prompt → VAE decoder → 512 × 512 image) runs locally on the A16 GPU using the phone's unified memory, with no server calls. 8-bit quantization (an estimated 1 GB of weights instead of 2 GB in FP16), 4-step distillation and low guidance are what make it fit.
 
 ## 4. Failure Modes & Limitations
 
@@ -333,7 +327,7 @@ The manual prompt-following review identified failures in object presence, colou
 - QUALITY's CLIP result is selection-biased because CLIP is used for both selection and evaluation.
 - Diversity was reported only for BALANCED, LOW and FAST.
 - **Mobile deployment:** the LOW-profile model (DreamShaper 8, 8-bit, LCM-LoRA, 4 steps) runs on the iPhone 15 offline. The adaptive controller, CV pipeline and CLIP guard currently run in the server demo; porting them to the app is future work.
-- The LoRA was trained on 800 images for 1,000 steps; a larger compositional dataset would be needed for a strong colour-binding improvement.
+- The LoRA was trained on only 800 images for 1,000 steps, and its effect on colour binding has not been evaluated, so no improvement is claimed.
 
 ---
 
